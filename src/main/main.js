@@ -180,7 +180,7 @@ function startUpdater() {
     setTimeout(() => autoUpdater.quitAndInstall(true, true), 900);
   });
   autoUpdater.on('error', err => {
-    logLine(`updater: ${err && err.message}`);
+    logLine(`updater: ${String((err && err.message) || err).split('\n')[0].slice(0, 300)}`);
     if (settled && game.state === 'idle') return; settled = true; clearTimeout(timeout);
     ev('none', { version: app.getVersion(), reason: 'error' });
   });
