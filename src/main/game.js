@@ -98,7 +98,7 @@ class Game extends EventEmitter {
         customArgs: (settings.jvmArgs || '').split(/\s+/).filter(Boolean),
         window: settings.set.full ? { fullscreen: true } : { width: 1280, height: 720 },
         quickPlay: { type: supportsQuickPlay(config.minecraftVersion) ? 'multiplayer' : 'legacy', identifier: target },
-        overrides: { detached: true, maxSockets: 8 }
+        overrides: { detached: true, maxSockets: 16 }
       };
       const child = await launcher.launch(opts);
       if (!child) throw new UserError('Oyun başlatılamadı. ' + (lastDebug.includes('Java') ? 'Java çalıştırılamadı.' : 'Dosyalar indirilemedi; bağlantını kontrol edip tekrar dene.'));
