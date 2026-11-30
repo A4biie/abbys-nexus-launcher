@@ -40,6 +40,7 @@ Belirsiz kalan her konuda seçilen varsayılan, tek satır.
 - 1.20 ve üstünde `--quickPlayMultiplayer host:port`, altında `--server/--port` kullanılır (MCLC `legacy` tipi).
 - Launcher kendi oyun klasörüne `servers.dat` yazar: sunucu listede görünür; "Kaynak paketini otomatik güncelle" açıksa `acceptTextures=1` ile sunucu paketi sorulmadan kabul edilir.
 - `servers.dat` her oyun başlatmada yeniden yazılır; launcher'ın klasörü oyuna özel olduğu için oyuncunun kendi sunucu listesi beklenmez.
+- Oyun dosyaları 16 paralel bağlantıyla indirilir (8 ile assets indirmesi zaman aşımlarıyla yavaşlıyordu).
 - İndirme ilerlemesi ağırlıklı toplanır: Java %10, sürüm jar %6, kütüphaneler %24, native %4, assets %52, başlatma %4; yüzde hiç geri gitmez.
 - Oyun durumu: süreç başlayınca kart %100 "Oyun başlatılıyor"da kalır; oyunun log'unda "Setting user"/LWJGL görülünce ya da 20 sn sonra "OYUNDA"ya geçer.
 - "OYUNDA" kartına tıklamak prototipte oyunu hemen kapatıyordu; yanlışlıkla tıklamaya karşı onay penceresi eklendi.
