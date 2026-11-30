@@ -1,0 +1,7 @@
+[
+  { "name": "Selin", "status": "Kafede · Liman Mah.", "state": "online", "skin": 2 },
+  { "name": "Emre", "status": "Taksi vardiyasında", "state": "online", "skin": 3 },
+  { "name": "Mekanik Ali", "status": "Dükkanda", "state": "busy", "skin": 4 },
+  { "name": "Doktor Ece", "status": "Son görülme 2 sa önce", "state": "offline", "skin": 1 },
+  { "name": "Murat", "status": "Son görülme dün", "state": "offline", "skin": 5 }
+]
