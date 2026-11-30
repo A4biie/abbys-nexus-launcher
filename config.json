@@ -1,0 +1,15 @@
+{
+  "serverName": "Abby's Nexus",
+  "serverHost": "play.abbysnexus.com",
+  "serverPort": 25565,
+  "minecraftVersion": "1.21.1",
+  "newsUrl": "",
+  "friendsUrl": "",
+  "azureClientId": "",
+  "discordUrl": "https://discord.gg/abbysnexus",
+  "websiteUrl": "https://abbysnexus.com",
+  "youtubeUrl": "",
+  "instagramUrl": "",
+  "tiktokUrl": "",
+  "devOfflineAccount": false
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+.env
+.env.*
+*.log
+# token / oturum dosyaları (uygulama bunları repo dışında, %APPDATA%\.abbysnexus altında tutar)
+*.token
+tokens*.json
+accounts*.json
+settings.json
+.DS_Store
+Thumbs.db

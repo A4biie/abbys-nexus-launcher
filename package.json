@@ -1,0 +1,92 @@
+{
+  "name": "abbys-nexus-launcher",
+  "version": "0.1.0",
+  "description": "Abby's Nexus Minecraft City RP sunucusu için resmi launcher",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "icon": "node scripts/make-icon.js",
+    "pack": "electron-builder --dir --publish never",
+    "dist": "electron-builder --win nsis portable --publish never",
+    "release": "electron-builder --win nsis portable --publish always"
+  },
+  "author": "Abby's Nexus",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "electron-store": "^12.0.0",
+    "electron-updater": "^6.8.11",
+    "extract-zip": "^2.0.1",
+    "minecraft-launcher-core": "^3.18.2",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  },
+  "productName": "Abby's Nexus Launcher",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/a4biie/abbys-nexus-launcher.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.abbysnexus.launcher",
+    "productName": "Abby's Nexus Launcher",
+    "artifactName": "AbbysNexusLauncher-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "data/**/*",
+      "config.json",
+      "build/icon.ico",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "AbbysNexusLauncher-Setup-${version}.${ext}",
+      "shortcutName": "Abby's Nexus Launcher",
+      "uninstallDisplayName": "Abby's Nexus Launcher",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "AbbysNexusLauncher-Portable-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "a4biie",
+      "repo": "abbys-nexus-launcher",
+      "releaseType": "release"
+    }
+  }
+}
