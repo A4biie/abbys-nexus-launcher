@@ -1,0 +1,225 @@
+:root{
+  --stage:#0A0A0B; --ink:#FFFFFF; --ink2:rgba(255,255,255,.78); --ink3:rgba(255,255,255,.52);
+  --glass:rgba(18,18,20,.52); --glass2:rgba(255,255,255,.12); --line:rgba(255,255,255,.14);
+  --green:#7BD94A; --red:#E5484D;
+  --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font-family:var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.fit{position:relative;flex:none}
+.win{position:absolute;left:0;top:0;width:1280px;height:760px;transform-origin:0 0;border-radius:22px;overflow:hidden;background:#101214;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none;isolation:isolate}
+#scene{position:absolute;inset:0;width:1280px;height:760px;display:block}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.62) 100%),radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+.cap{margin:0;font-size:13px;color:#8A8A90;text-align:center;max-width:640px;line-height:1.5}
+
+.g{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 40px rgba(0,0,0,.25)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* başlık çubuğu */
+.tb{position:absolute;left:12px;right:12px;top:12px;height:44px;border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;z-index:20;font-size:14px;font-weight:500}
+.tb .sp{flex:1}
+.wc{width:36px;height:30px;border:0;background:none;display:grid;place-items:center;border-radius:15px;cursor:pointer}
+.wc:hover{background:rgba(255,255,255,.12)}
+.wc.x:hover{background:var(--red)}
+.wc svg{width:16px;height:16px;stroke:#fff;stroke-width:1.6;fill:none;stroke-linecap:round}
+
+/* sol şerit */
+.rail{position:absolute;left:12px;top:68px;bottom:12px;width:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;z-index:15}
+.ri{width:44px;height:44px;border:0;border-radius:22px;background:none;display:grid;place-items:center;cursor:pointer;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
+.ri:hover{background:rgba(255,255,255,.1);color:#fff}
+.ri.on{background:rgba(255,255,255,.16);color:#fff}
+.ri svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail .sp{flex:1}
+.me{width:40px;height:40px;border-radius:50%;overflow:hidden;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.5);margin-top:6px}
+.me svg{display:block;width:40px;height:40px;image-rendering:pixelated}
+
+/* Helios üst sol logo + sağ profil/sosyal */
+.slogo{position:absolute;left:104px;top:88px;width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;background:rgba(12,40,64,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.slogo svg{width:46px;height:46px}
+.who{position:absolute;right:40px;top:84px;display:flex;align-items:center;gap:18px;z-index:5;cursor:pointer;border:0;background:none;padding:0;text-align:right}
+.who b{font-size:17px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.who span{display:block;font-size:12.5px;color:var(--ink2);font-weight:400;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.who .c{width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.85);overflow:hidden;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.who .c svg{width:58px;height:58px;image-rendering:pixelated}
+.soc{position:absolute;right:66px;top:196px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:5}
+.soc hr{width:20px;border:0;border-top:1px solid rgba(255,255,255,.7);margin:2px 0}
+.soc button{width:32px;height:32px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:8px;opacity:.9}
+.soc button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.soc svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+
+/* Helios alt çubuk */
+.bb{position:absolute;left:104px;bottom:40px;display:flex;align-items:center;gap:22px;z-index:5;font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bb .v{font-weight:400;color:var(--ink2);letter-spacing:.5px;margin-left:8px;font-variant-numeric:tabular-nums}
+.bb .sep{width:1px;height:28px;background:rgba(255,255,255,.4)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:10px;vertical-align:1px}
+.newsbtn{position:absolute;left:600px;bottom:30px;transform:translateX(-50%);z-index:5;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;font-weight:600;letter-spacing:1.6px;text-shadow:0 1px 8px rgba(0,0,0,.6);padding:6px 12px;border-radius:12px}
+.newsbtn:hover{background:rgba(255,255,255,.08)}
+.newsbtn svg{width:22px;height:12px;stroke:#fff;stroke-width:1.8;fill:none;transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.newsbtn.open svg{transform:rotate(180deg)}
+
+/* SUNRISE oyna kartı */
+.pc{position:absolute;right:24px;bottom:24px;width:340px;border-radius:26px;overflow:hidden;z-index:6}
+.pc .top{display:flex;align-items:center;gap:12px;padding:18px 20px 16px}
+.pc .t1{font-size:21px;font-weight:600;letter-spacing:-.2px}
+.pc .t2{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-top:4px}
+.pc .t2 i{width:20px;height:20px;border-radius:50%;overflow:hidden;display:block}
+.pc .t2 i svg{display:block;width:20px;height:20px;image-rendering:pixelated}
+.play{position:relative;width:100%;height:66px;border:0;border-top:1px solid var(--line);background:rgba(255,255,255,.12);cursor:pointer;overflow:hidden;transition:background .25s}
+.play:hover{background:rgba(255,255,255,.2)}
+.play .l{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px}
+.play .big{font-size:24px;font-weight:300;letter-spacing:6px}
+.play .sm{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.play .fill{position:absolute;left:0;top:0;bottom:0;width:0;z-index:1;background:rgba(255,255,255,.22);transition:width .25s linear}
+.play.busy{cursor:default;background:rgba(255,255,255,.06)}
+.play.busy .big{font-size:18px;letter-spacing:2px;font-weight:400;font-variant-numeric:tabular-nums}
+.play.ingame{background:rgba(123,217,74,.22)}
+.play.ingame:hover{background:rgba(123,217,74,.3)}
+
+/* haberler çekmecesi */
+.news{position:absolute;left:96px;right:384px;bottom:24px;height:236px;border-radius:26px;padding:18px 20px 20px;z-index:7;display:flex;flex-direction:column}
+.news h2{margin:0 0 14px;font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.news h2 button{border:0;background:rgba(255,255,255,.1);width:30px;height:30px;border-radius:15px;cursor:pointer;display:grid;place-items:center}
+.news h2 button svg{width:16px;height:10px;stroke:#fff;stroke-width:1.8;fill:none}
+.ncs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.nc{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#16181A;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.34,1.36,.64,1)}
+.nc:hover{transform:translateY(-3px)}
+.nc canvas{position:absolute;inset:0;width:100%;height:100%}
+.nc .tx{position:relative;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75) 45%)}
+.nc b{display:block;font-size:15px;font-weight:600}
+.nc span{display:block;font-size:12px;color:var(--ink2);line-height:1.4;margin-top:3px}
+.nc em{position:absolute;left:12px;top:12px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* arkadaş paneli */
+.fp{position:absolute;left:84px;top:68px;width:300px;border-radius:24px;padding:16px;z-index:14}
+.fp h3{margin:2px 4px 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+.fp h3 span{font-weight:400;color:var(--ink3);font-size:13px}
+.fr{display:flex;align-items:center;gap:11px;padding:8px 6px;border-radius:12px}
+.fr:hover{background:rgba(255,255,255,.06)}
+.fr .av{position:relative;width:36px;height:36px;flex:none}
+.fr .av svg{display:block;width:36px;height:36px;border-radius:50%;image-rendering:pixelated}
+.fr .d{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #1C1E20}
+.fr .t{flex:1;min-width:0}
+.fr b{display:block;font-size:14px;font-weight:600}
+.fr .t span{display:block;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr.off{opacity:.5}
+
+/* profil kartı */
+.pp{position:absolute;right:40px;top:186px;width:300px;border-radius:24px;padding:18px;z-index:14}
+.pp .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.pp .kv div{border-radius:14px;background:rgba(255,255,255,.06);padding:10px 12px}
+.pp .kv span{display:block;font-size:11.5px;color:var(--ink3)}
+.pp .kv b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.1);font-size:13.5px;font-weight:500;cursor:pointer;transition:background .2s}
+.btn:hover{background:rgba(255,255,255,.18)}
+
+/* ayarlar (Helios) */
+.set{position:absolute;inset:0;z-index:12;background:rgba(6,8,10,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sn{position:absolute;left:120px;top:96px;width:180px;display:flex;flex-direction:column}
+.sn h2{margin:0 0 54px;font-size:28px;font-weight:400}
+.sn button{border:0;background:none;text-align:left;font-size:16px;font-weight:400;color:rgba(255,255,255,.45);padding:8px 0;cursor:pointer;transition:color .2s}
+.sn button:hover{color:rgba(255,255,255,.8)}
+.sn button.on{color:#fff}
+.sn hr{width:68px;border:0;border-top:1px solid rgba(255,255,255,.35);margin:28px 0 22px}
+.sc{position:absolute;left:330px;right:220px;top:92px;bottom:24px;overflow-y:auto;scrollbar-width:thin;padding-right:20px}
+.sc h1{margin:0;font-size:26px;font-weight:400}
+.sc .sub{margin:4px 0 26px;font-size:14px;color:var(--ink2)}
+.sc h4{margin:0 0 8px;font-size:19px;font-weight:400;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.35)}
+.blk{margin-bottom:30px}
+.rr{display:flex;align-items:center;gap:20px;margin-top:14px}
+.rr label{width:130px;font-size:15px}
+.rr input[type=range]{flex:1;max-width:380px;accent-color:var(--green)}
+.rr .val{width:60px;font-size:15px;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--ink2);line-height:1.5;margin:12px 0 0;max-width:520px}
+.mem{display:flex;gap:40px;margin-top:16px;font-variant-numeric:tabular-nums}
+.mem span{display:block;font-size:13px;color:var(--ink3)}
+.mem b{font-size:20px;font-weight:300}
+.path{display:flex;margin-top:12px;max-width:620px;border:1px solid rgba(255,255,255,.18)}
+.path i{width:40px;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;font-size:12px}
+.path span{flex:1;padding:10px 12px;font-size:13.5px;background:rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.path button{border:0;background:rgba(255,255,255,.16);padding:0 14px;font-size:13.5px;cursor:pointer}
+.path button:hover{background:rgba(255,255,255,.26)}
+.tg{display:flex;align-items:center;justify-content:space-between;max-width:620px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.tg small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+.sw{position:relative;width:44px;height:24px;flex:none;border:0;border-radius:12px;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:background .25s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.36,.64,1)}
+.sw.on{background:var(--green)}
+.sw.on::after{transform:translateX(20px)}
+.jvm{display:block;width:100%;max-width:620px;margin-top:12px;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:13px;outline:none}
+.jvm:focus{border-color:rgba(255,255,255,.5)}
+
+/* giriş */
+.login{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.lc{width:400px;border-radius:28px;padding:34px 32px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lc .slogo2{width:76px;height:76px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:grid;place-items:center;background:rgba(12,40,64,.55)}
+.lc h1{font-size:22px;font-weight:600;margin:18px 0 6px}
+.lc p{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+.lb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:22px;border:0;border-radius:26px;background:#fff;color:#111;font-size:15px;font-weight:600;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.36,.64,1)}
+.lb:hover{transform:translateY(-2px)}
+.lb:disabled{cursor:default;transform:none;opacity:.85}
+.sq{display:grid;grid-template-columns:repeat(2,8px);gap:2px}.sq i{width:8px;height:8px;background:#111}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(0,0,0,.2);border-top-color:#111;animation:spin .8s linear infinite}
+
+.toast{position:absolute;left:50%;top:70px;z-index:40;transform:translate(-50%,-12px);opacity:0;padding:11px 18px;border-radius:20px;font-size:13.5px;font-weight:500;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.34,1.36,.64,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.pill{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:22px;background:#1C1E20;border:1px solid #33363A;box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:13.5px;z-index:100}
+.pill button{height:34px;padding:0 14px;border:0;border-radius:17px;background:#fff;color:#111;font-weight:600;cursor:pointer}
+.modal{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4)}
+.mc{width:380px;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.mc h2{margin:0;font-size:19px;font-weight:600}
+.mc p{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+.mr{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.btn.red{background:var(--red);border-color:var(--red)}
+/* açılış penceresi (Discord tarzı, ABN Merkez'deki A animasyonu) */
+/* açılış: sinematik şehir girişi */
+.intro{position:absolute;left:330px;top:195px;width:620px;height:370px;z-index:70;pointer-events:none;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ltb{position:absolute;left:0;right:0;height:48px}
+.ltb-t{display:none}.ltb-b{bottom:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 22px}
+.ib-st{display:flex;align-items:center;gap:16px;min-width:0}
+#inMsg{font-size:11.5px;color:var(--ink2);letter-spacing:.3px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:170px}
+.ib-bar{display:block;width:96px;height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.ib-bar b{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0);transition:transform .18s linear}
+.ib-tip{font-size:11px;color:var(--ink3);text-align:right;max-width:250px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6));z-index:-1}
+.in-title{position:absolute;left:28px;bottom:54px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.in-l{overflow:hidden;line-height:1}
+.in-l > *{display:block}
+.in-kick{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85);padding-bottom:12px}
+.in-kick svg{width:17px;height:17px;fill:#fff}
+.in-name{font-size:46px;font-weight:700;letter-spacing:-1.5px;padding-bottom:6px}
+.in-rule{height:2px;width:100%;background:#fff;margin:8px 0 10px;transform-origin:0 50%}
+.in-sub{font-size:13px;font-weight:400;color:rgba(255,255,255,.8);letter-spacing:.3px;padding-bottom:2px}
+.intro-on .tb,.intro-on #login,.intro-on #app{visibility:hidden}
+.replays{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg{display:flex;border:1px solid #2E3135;border-radius:17px;overflow:hidden}
+.seg button{border:0;background:#17191C;color:#9A9AA2;height:32px;padding:0 12px;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2A2D31;color:#fff}
+.replay{border:1px solid #2E3135;background:#17191C;color:#D6D6DA;height:34px;padding:0 14px;border-radius:17px;font-size:13px;cursor:pointer}
+.replay:hover{background:#202326}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- gerçek pencere uyarlamaları (Electron) ----------
+   Sahne her zaman 1280x760 CSS pikseli; pencere ölçeği Electron zoom faktörüyle yapılır.
+   Açılışta pencere 620x370 olduğu için sahne ortalanır ve sadece açılış kutusu görünür. */
+html,body{margin:0;overflow:hidden;background:#050506}
+body{padding:0}
+.win{left:50%;top:50%;margin:-380px 0 0 -640px;border-radius:0;box-shadow:none}
+.intro{border-radius:0;-webkit-app-region:drag}
+.tb{-webkit-app-region:drag}
+.tb button{-webkit-app-region:no-drag}
+.who .c img,.me img{display:block}
+.lerr{margin-top:16px;width:100%;text-align:left;font-size:12.5px;line-height:1.5;color:var(--ink2);background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.35);border-radius:14px;padding:10px 12px;user-select:text;-webkit-user-select:text}
+.lo{display:flex;gap:8px;width:100%;margin-top:12px}
+.lo input{flex:1;min-width:0;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:rgba(0,0,0,.35);outline:none;font-size:13.5px}
+.lo input:focus{border-color:rgba(255,255,255,.5)}
+.lo-n{margin-top:14px;font-size:11.5px;color:var(--ink3)}
+.dot.off{background:var(--red)}
+.dot.wait{background:rgba(255,255,255,.4)}
+.nc img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tg .acts{display:flex;gap:8px}
