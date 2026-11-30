@@ -1,0 +1,72 @@
+# Kararlar
+
+Belirsiz kalan her konuda seçilen varsayılan, tek satır.
+
+- Prototip `design/launcher-prototype.html` olarak repoya kopyalandı; CSS'i olduğu gibi `src/renderer/style.css`'e alındı, sadece pencere uyarlamaları dosyanın sonuna eklendi.
+- Şehir sahnesi ve bulut kamerası kodu prototipten satırı satırına `src/renderer/scene.js`'e alındı (yeniden yazılmadı).
+- Pencere ölçekleme CSS transform yerine Electron `setZoomFactor` ile yapılıyor; böylece başlık çubuğu sürükleme alanı ölçekten etkilenmiyor.
+- Pencere oranı 1280:760'a kilitlendi (`setAspectRatio`); tasarım boşluk bırakmadan ölçeklenir, büyütme (maximize) kapalı (prototipte büyüt düğmesi yok).
+- Açılış gerçek bir küçük pencere (620x370) olarak açılır; prototipteki clip-path büyümesi, pencere sınırlarının ana süreçte 760 ms boyunca aynı eğriyle büyütülmesiyle yapılır.
+- Sahne açılışta pencereye ortalı durduğu için küçük pencere tam olarak prototipteki açılış kutusunu gösterir; büyüdükçe çevresi açılır.
+- Ekran 1280x760'tan küçükse (ör. 1366x768 dizüstü) pencere çalışma alanına sığacak kadar küçültülür; en küçük boyut 1100x660 ya da ekranın izin verdiği kadar.
+- Pencere köşe yuvarlaklığı Windows 11'in kendi yuvarlak köşelerine bırakıldı (şeffaf pencere yeniden boyutlandırma sorunları yüzünden şeffaf pencere kullanılmadı).
+- Açılış zamanlaması prototipteki "güncelleme yok" senaryosunu izler (≈3,9 sn); güncelleme kontrolü daha uzun sürerse bekler. Minimum 2,5 sn şartı bu yüzden her zaman sağlanır.
+- Güncelleme kontrolü 20 sn'de yanıt vermezse ya da ağ yoksa açılış "Güncelleme kontrol edilemedi" yazıp devam eder.
+- Güncelleme indirilince açılış "Kuruluyor…" gösterir ve NSIS sessiz kurulumla uygulamayı yeniden başlatır (Discord tarzı).
+- Portable .exe kendini güncellemez (electron-updater portable'ı desteklemiyor); açılış onu "güncel" kabul eder.
+- Geliştirme modunda (`npm start`) güncelleme kontrolü yapılmaz, açılış "Güncel · v<sürüm>" gösterir.
+- Prototipteki sayfa dışı test düğmeleri (açılışı tekrar izle, güncelleme var/yok) ve alt açıklama yazısı kaldırıldı.
+- Prototipteki sahte küçültme/kapatma animasyonu ve "pill" çubuğu kaldırıldı; küçült gerçek pencereyi küçültür, kapatma onayı gerçek uygulamayı kapatır.
+- Kayıtlı ve geçerli bir hesap varsa açılıştan sonra giriş ekranı atlanıp doğrudan ana sayfa açılır.
+- Microsoft girişi msmc'nin Electron penceresiyle yapılır; yönlendirme adresi `https://login.live.com/oauth20_desktop.srf` (msmc varsayılanı, Azure'da "mobil ve masaüstü" platformuna eklenir).
+- Saklanan sır sadece Microsoft refresh token'ı; `safeStorage` (Windows DPAPI) ile şifrelenip electron-store'a yazılır. Minecraft erişim token'ı sadece bellekte tutulur.
+- Hesap adı, UUID ve skin adresi şifresiz saklanır (sır değil; çevrimdışıyken arayüzde ad göstermek için).
+- Birden fazla hesap Ayarlar › Hesap'tan eklenir, değiştirilir ve çıkış yapılır; profil panelindeki "Çıkış yap" aktif hesaptan çıkar.
+- Skin başlığı oyuncunun gerçek skin PNG'sinden (yüz + şapka katmanı) çizilir; skin ana süreçte indirilir, renderer'a data URL olarak gelir (CSP dar kalsın diye).
+- Çevrimdışı test hesabı ve arkadaşlar listesindeki kişiler için prototipteki piksel yüz kullanılır.
+- Ad altındaki alt yazı (prototipte "Taksi şoförü") gerçek bir RP veri kaynağı olmadığı için hesap türünü gösterir ("Microsoft hesabı").
+- Profil kartındaki RP alanları (meslek, bakiye, konum) gerçek kaynak olmadığı için Hesap / Sürüm / Son oyun / Oynama süresi ile değiştirildi; oynama süresi launcher'da yerel olarak sayılır.
+- Profil kimliği olarak UUID'nin ilk 8 hanesi gösterilir.
+- `devOfflineAccount` sadece `app.isPackaged === false` iken çalışır; paketli sürümde config'te true olsa bile ana süreç zorla kapatır.
+- Çevrimdışı hesabın UUID'si vanilla sunucunun `OfflinePlayer:<ad>` hesaplamasıyla üretilir (yerel test sunucusunda aynı oyuncu verisi).
+- `azureClientId` boşsa giriş düğmesi çökmez; kartın içinde Azure kaydını özetleyen ve SETUP-MICROSOFT.md'ye yönlendiren bir hata kutusu gösterir.
+- `azureClientId` GUID biçiminde değilse config doğrulaması onu boş sayar ve uyarı verir.
+- Gereken Java sürümü önce Mojang'ın sürüm JSON'undaki `javaVersion.majorVersion`'dan okunur; ağ yoksa tablo yedeği kullanılır (≥1.20.5 → 21, ≥1.18 → 17, 1.17 → 16, eski → 8, 26.x → 25).
+- Java seçimi: önce tam ana sürüm eşleşmesi, yoksa en küçük uyumlu üst sürüm; Java 8 isteyen eski sürümlerde sadece 8. 32-bit Java kabul edilmez.
+- Sistemde uygun Java yoksa Adoptium API'den x64 JRE (yoksa JDK) zip indirilir, SHA-256 doğrulanır, `%APPDATA%\.abbysnexus\runtime\java-<N>` altına açılır.
+- Java ararken JAVA_HOME, PATH, Program Files altındaki yaygın sağlayıcılar ve launcher'ın runtime klasörü taranır; Oracle'ın `javapath` kısayolu atlanır.
+- Oyun `javaw.exe` ile başlatılır (konsol penceresi açılmaz).
+- Oyuncunun "Dosya seç" ile seçtiği Java sürüm uymuyorsa yok sayılır ve otomatik Java kullanılır; "Otomatiğe dön" düğmesi eklendi.
+- 1.20 ve üstünde `--quickPlayMultiplayer host:port`, altında `--server/--port` kullanılır (MCLC `legacy` tipi).
+- Launcher kendi oyun klasörüne `servers.dat` yazar: sunucu listede görünür; "Kaynak paketini otomatik güncelle" açıksa `acceptTextures=1` ile sunucu paketi sorulmadan kabul edilir.
+- `servers.dat` her oyun başlatmada yeniden yazılır; launcher'ın klasörü oyuna özel olduğu için oyuncunun kendi sunucu listesi beklenmez.
+- İndirme ilerlemesi ağırlıklı toplanır: Java %10, sürüm jar %6, kütüphaneler %24, native %4, assets %52, başlatma %4; yüzde hiç geri gitmez.
+- Oyun durumu: süreç başlayınca kart %100 "Oyun başlatılıyor"da kalır; oyunun log'unda "Setting user"/LWJGL görülünce ya da 20 sn sonra "OYUNDA"ya geçer.
+- "OYUNDA" kartına tıklamak prototipte oyunu hemen kapatıyordu; yanlışlıkla tıklamaya karşı onay penceresi eklendi.
+- Oyun 30 sn içinde hata koduyla kapanırsa "beklenmedik şekilde kapandı" bildirimi verilir; ayrıntı `launcher\logs\latest.log`'da.
+- Oyun detached başlatılır; launcher kapanınca oyun açık kalır (prototipteki "Oyun açık kalır" metniyle uyumlu).
+- RAM kaydırıcısının üst sınırı sistem RAM'inin %75'i (0,5 GB adımlarla); varsayılan en fazla 6 GB, en az 4 GB (prototip değerleri), sistem izin vermiyorsa sınıra çekilir.
+- Ek JVM argümanlarında `-Xmx/-Xms` reddedilir (bellek kaydırıcılardan yönetilir).
+- "Bilgisayar açılınca başlat" `app.setLoginItemSettings` ile yapılır; sadece kurulu (paketli) sürümde etkilidir.
+- "Haber bildirimleri": haber akışındaki ilk haberin `id`'si son görülenden farklıysa açılışta "Yeni haber" bildirimi gösterilir.
+- Haber ve arkadaş JSON'u uzaktan alınamazsa sessizce repo içindeki örnek dosyaya düşülür (çevrimdışıyken de dolu görünür).
+- Haber kartında `image` varsa o görsel, yoksa prototipteki gibi şehir sahnesinden kesit kullanılır; `url` varsa karta tıklayınca tarayıcıda açılır.
+- YouTube/Instagram/TikTok için config'e isteğe bağlı alanlar eklendi; boşsa düğme kalır (tasarım bozulmasın) ama "henüz ayarlanmadı" der.
+- `discordUrl` ve `websiteUrl` yer tutucu adreslerle dolduruldu (`discord.gg/abbysnexus`, `abbysnexus.com`); gerçek adreslerle değiştirilmeli.
+- Sunucu durumu 30 sn'de bir Server List Ping ile; SRV kaydı desteklenir. İnternet yoksa "Çevrimdışı" + kırmızı nokta, sunucu kapalıysa "—" + kırmızı nokta.
+- Ping kendi küçük implementasyonumuz (bağımlılık yok); paket ayrıştırma parçalı TCP verisini birleştirir.
+- Inter fontu Google Fonts yerine `@fontsource/inter` paketinden yerel yükleniyor (çevrimdışı çalışsın, CSP'de dış kaynak olmasın; Türkçe karakterler latin-ext ile).
+- CSP: `default-src 'none'`, script sadece `'self'`; stil için `'unsafe-inline'` açık çünkü prototip satır içi `style` niteliklerini kullanıyor; görseller `data:`/`https:`.
+- Renderer'da `sandbox: true`; preload sadece izin listesindeki IPC kanallarını açar; ana süreç sadece kendi penceresinden gelen IPC'ye yanıt verir.
+- Tüm IPC yanıtları `{ok, data}` / `{ok:false, error}` biçiminde; hata mesajları `src/main/errors.js`'te Türkçeye çevrilir, stack trace sadece `launcher.log`'a yazılır.
+- Uygulama verisi (electron-store ayarları, şifreli oturumlar, günlükler) de `%APPDATA%\.abbysnexus\launcher` altında; ayrı bir `%APPDATA%\Abby's Nexus Launcher` klasörü oluşmaz.
+- electron-store v12 sadece ESM olduğu için CommonJS ana süreçten `import()` ile yükleniyor.
+- Tek örnek kilidi: launcher ikinci kez açılırsa mevcut pencere öne gelir.
+- Paketli sürümde DevTools ve sayfa yakınlaştırma kısayolları kapalı.
+- Uygulama ikonu prototipteki `.slogo` görünümünden üretildi: koyu mavi daire, beyaz kenar, beyaz ABN logosu (`npm run icon`).
+- Testler ek bağımlılık olmadan Node'un yerleşik `node:test`'iyle yazıldı.
+- electron-builder hedefleri: NSIS (tek tık, kullanıcı başına, kaldırınca oyun dosyalarını silmez) + portable, sadece x64.
+- `build.publish` GitHub sağlayıcısı; owner yerel git kullanıcı adından (`a4biie`) varsayıldı, CI'da repo sahibine göre otomatik geçersiz kılınır.
+- Workflow, etiket ile `package.json` sürümü uyuşmazsa build'i durdurur; Release doğrudan yayımlanır (taslak değil).
+- Makinede `gh` CLI kurulu olmadığı için GitHub repo oluşturma, push, tag push ve Actions takibi atlandı; README'ye tek komutluk talimat yazıldı.
+- `v0.1.0` etiketi yerel repoda oluşturuldu, GitHub'a gönderilmedi.
