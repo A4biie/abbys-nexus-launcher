@@ -67,7 +67,7 @@ Belirsiz kalan her konuda seçilen varsayılan, tek satır.
 - Uygulama ikonu prototipteki `.slogo` görünümünden üretildi: koyu mavi daire, beyaz kenar, beyaz ABN logosu (`npm run icon`).
 - Testler ek bağımlılık olmadan Node'un yerleşik `node:test`'iyle yazıldı.
 - electron-builder hedefleri: NSIS (tek tık, kullanıcı başına, kaldırınca oyun dosyalarını silmez) + portable, sadece x64.
-- `build.publish` GitHub sağlayıcısı; owner yerel git kullanıcı adından (`a4biie`) varsayıldı, CI'da repo sahibine göre otomatik geçersiz kılınır.
+- `build.publish` GitHub sağlayıcısı, owner `A4biie`; CI'da repo sahibine göre otomatik geçersiz kılınır.
 - Workflow, etiket ile `package.json` sürümü uyuşmazsa build'i durdurur; Release doğrudan yayımlanır (taslak değil).
-- Makinede `gh` CLI kurulu olmadığı için GitHub repo oluşturma, push, tag push ve Actions takibi atlandı; README'ye tek komutluk talimat yazıldı.
-- `v0.1.0` etiketi yerel repoda oluşturuldu, GitHub'a gönderilmedi.
+- `gh` CLI winget ile kuruldu; tarayıcı açma adımı terminalde takıldığı için giriş cihaz koduyla (tarayıcı açmadan) yapıldı.
+- `v0.1.0` etiketi son commit'e taşındı ve push'landı; Release'i GitHub Actions üretir.

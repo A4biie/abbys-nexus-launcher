@@ -32,7 +32,7 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/a4biie/abbys-nexus-launcher.git"
+    "url": "https://github.com/A4biie/abbys-nexus-launcher.git"
   },
   "engines": {
     "node": ">=20"
@@ -84,7 +84,7 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "a4biie",
+      "owner": "A4biie",
       "repo": "abbys-nexus-launcher",
       "releaseType": "release"
     }

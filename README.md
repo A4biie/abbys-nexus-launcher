@@ -102,7 +102,7 @@ GitHub reposu public olmalı (otomatik güncelleme token'sız indirir).
 
 ### İlk kez GitHub'a yükleme
 
-Bu repo yerelde hazırlandı ama GitHub'a gönderilmedi (makinede `gh` CLI yoktu). [GitHub CLI](https://cli.github.com)
+Repoyu sıfırdan başka bir hesapta açmak için [GitHub CLI](https://cli.github.com)
 kurup `gh auth login` ile giriş yaptıktan sonra repo kökünde tek komut:
 
 ```powershell
