@@ -33,6 +33,15 @@ jobs:
             echo "Etiket ($GITHUB_REF_NAME) package.json sürümüyle ($PKG) aynı değil."; exit 1
           fi
 
+      # electron-builder dosyaları paralel yüklerken aynı etiket için iki Release açabiliyor; önce tek Release'i biz açıyoruz
+      - name: Release'i oluştur
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Abby's Nexus Launcher $GITHUB_REF_NAME. Windows SmartScreen uyarısı için README'ye bakın."
+
       - name: Build ve GitHub Release'e yükle (imzasız)
         shell: bash
         env:

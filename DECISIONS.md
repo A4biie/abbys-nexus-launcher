@@ -71,3 +71,4 @@ Belirsiz kalan her konuda seçilen varsayılan, tek satır.
 - Workflow, etiket ile `package.json` sürümü uyuşmazsa build'i durdurur; Release doğrudan yayımlanır (taslak değil).
 - `gh` CLI winget ile kuruldu; tarayıcı açma adımı terminalde takıldığı için giriş cihaz koduyla (tarayıcı açmadan) yapıldı.
 - `v0.1.0` etiketi son commit'e taşındı ve push'landı; Release'i GitHub Actions üretir.
+- CI'da Release, yüklemeden önce `gh release create` ile açılır (electron-builder paralel yüklemede aynı etikete iki Release açabiliyordu; v0.1.0'da bu oldu ve elle birleştirildi).
